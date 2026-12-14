@@ -143,7 +143,6 @@ enum NotchAudioLevelLifecycleContract {
     enum NotchSupport { static func isEnabled() -> Bool { true } }
     enum NotchAudioLevelSupport {
         typealias SilenceMemory = NotchAudioTestSilenceMemory
-        static let isSupported = true
         static var enabled = false
         static func isEnabled() -> Bool { enabled }
     }

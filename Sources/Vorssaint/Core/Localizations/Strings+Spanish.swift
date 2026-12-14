@@ -626,7 +626,6 @@ extension Strings {
 
         mixerSection: "Mezclador de volumen",
         mixerEmpty: "Las apps que usan audio aparecen aquí",
-        mixerUnavailable: "Disponible en macOS 14.4 y posteriores",
         mixerPermissionBody: "Para ajustar el volumen por app, permite “Grabación de pantalla y audio del sistema” en Ajustes del Sistema. El audio nunca se graba.",
         mixerResetTooltip: "Restablecer al 100 %",
         mixerOutputDefault: "Predeterminado",

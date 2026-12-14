@@ -625,7 +625,6 @@ extension Strings {
 
         mixerSection: "Mixér hlasitosti",
         mixerEmpty: "Aplikace, které používají zvuk, se objeví zde",
-        mixerUnavailable: "Dostupné v macOS 14.4 a novějším",
         mixerPermissionBody: "Pokud chcete upravovat hlasitost jednotlivých aplikací, povolte „Nahrávání obrazovky a systémového zvuku“ v Nastavení systému. Zvuk se nikdy nenahrává.",
         mixerResetTooltip: "Obnovit na 100 %",
         mixerOutputDefault: "Výchozí",

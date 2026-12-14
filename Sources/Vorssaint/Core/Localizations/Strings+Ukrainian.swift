@@ -608,7 +608,6 @@ extension Strings {
         breakdownMeasuring: "Вимірювання…",
         mixerSection: "Мікшер гучності",
         mixerEmpty: "Програми, що відтворюють звук, з’являться тут",
-        mixerUnavailable: "Доступно в macOS 14.4 та новіших",
         mixerPermissionBody: "Для регулювання гучності окремих програм дозвольте «Записування системного звуку й екрана» в Системних параметрах. Звук ніколи не записується.",
         mixerResetTooltip: "Скинути на 100%",
         mixerOutputDefault: "За замовчуванням",

@@ -5,7 +5,6 @@ import Accelerate
 import AppKit
 import Combine
 import CoreAudio
-import CoreAudioTapCompat
 import Foundation
 
 /// Reads the current player's audio output and turns it into seven levels
@@ -31,7 +30,7 @@ final class NotchAudioLevelService: ObservableObject {
 
     func syncWithPreferences() {
         enabled = AppFeature.notchLiveEqualizer.isAvailable && NotchSupport.isEnabled()
-            && NotchAudioLevelSupport.isSupported && NotchAudioLevelSupport.isEnabled()
+            && NotchAudioLevelSupport.isEnabled()
             && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         if enabled {
             if subscription == nil {
@@ -291,9 +290,13 @@ private final class NotchAudioLevelReader {
         guard !objects.isEmpty else { return false }
         tapped = objects
         var tapID = AudioObjectID(0)
-        guard let uuid = createPrivateAudioTap(.stereoMixdown, processes: objects as [NSNumber], deviceUID: nil,
-                                               name: "Vorssaint Island Levels", muteBehavior: .unmuted, id: &tapID)
+        let description = CATapDescription(stereoMixdownOfProcesses: objects)
+        description.name = "Vorssaint Island Levels"
+        description.isPrivate = true
+        description.muteBehavior = .unmuted
+        guard AudioHardwareCreateProcessTap(description, &tapID) == noErr, tapID != kAudioObjectUnknown
         else { return false }
+        let uuid = description.uuid
         self.tapID = tapID
         tapUID = uuid.uuidString
         var format = AudioStreamBasicDescription()

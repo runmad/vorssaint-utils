@@ -4,7 +4,6 @@
 import Accelerate
 import AVFoundation
 import CoreAudio
-import CoreAudioTapCompat
 import Darwin
 
 /// A flag the audio thread raises and another thread reads later.
@@ -196,10 +195,15 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
             objects = [ownProcess]
         }
         var tapID = AudioObjectID(0)
-        guard let uuid = createPrivateAudioTap(pid == nil ? .stereoGlobalExcluding : .stereoMixdown,
-                                               processes: objects as [NSNumber], deviceUID: nil,
-                                               name: "Vorssaint Recorder", muteBehavior: .unmuted, id: &tapID)
+        let description = pid == nil
+            ? CATapDescription(stereoGlobalTapButExcludeProcesses: objects)
+            : CATapDescription(stereoMixdownOfProcesses: objects)
+        description.name = "Vorssaint Recorder"
+        description.isPrivate = true
+        description.muteBehavior = .unmuted
+        guard AudioHardwareCreateProcessTap(description, &tapID) == noErr, tapID != kAudioObjectUnknown
         else { return false }
+        let uuid = description.uuid
         self.tapID = tapID
         tapUID = uuid.uuidString
         var format = AudioStreamBasicDescription()

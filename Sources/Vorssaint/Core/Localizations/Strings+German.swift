@@ -626,7 +626,6 @@ extension Strings {
 
         mixerSection: "Lautstärkemixer",
         mixerEmpty: "Apps, die Audio nutzen, erscheinen hier",
-        mixerUnavailable: "Verfügbar ab macOS 14.4",
         mixerPermissionBody: "Um die Lautstärke je App anzupassen, erlaube „Aufnahme von Bildschirm und Systemaudio“ in den Systemeinstellungen. Audio wird nie aufgenommen.",
         mixerResetTooltip: "Auf 100 % zurücksetzen",
         mixerOutputDefault: "Standard",

@@ -6,7 +6,6 @@ import AppKit
 import AudioToolbox
 import Combine
 import CoreAudio
-import CoreAudioTapCompat
 import Darwin
 
 struct MixerOutputDevice: Identifiable, Equatable {
@@ -200,10 +199,6 @@ struct MixerHiddenApp: Identifiable, Equatable {
 /// tap can stay active as the slider crosses 100% during playback.
 final class AppVolumeMixer: ObservableObject {
     static let shared = AppVolumeMixer()
-
-    static var isSupported: Bool {
-        true
-    }
 
     /// Slider positions run from silence to 200%. The gain is unity at
     /// 100% and reaches 4x before peak limiting at 200%.
@@ -415,7 +410,7 @@ final class AppVolumeMixer: ObservableObject {
         installListener(selector: kAudioHardwarePropertyDevices)
         installListener(selector: kAudioHardwarePropertyDefaultOutputDevice)
         installListener(selector: kAudioHardwarePropertyDefaultSystemOutputDevice)
-        if processMonitoringEnabled, Self.isSupported {
+        if processMonitoringEnabled {
             installListener(selector: kAudioHardwarePropertyProcessObjectList)
         }
         if wakeObserver == nil {
@@ -2079,7 +2074,7 @@ final class AppVolumeMixer: ObservableObject {
         let systemOutputMuted = defaultDevice.flatMap { outputMuted(for: $0.audioObjectID) }
         let nativeVolumeSteps = request.includeApps && volumeStepsNeedNativeKeys(for: defaultDevice?.audioObjectID)
 
-        guard request.includeApps, isSupported else {
+        guard request.includeApps else {
             return RefreshSnapshot(defaultUID: defaultUID,
                                    systemSoundUID: systemSoundUID,
                                    outputDevices: nextOutputDevices,
@@ -4151,9 +4146,12 @@ private final class TapGainEngine: GainEngine {
     private static func createTap(objects: [AudioObjectID], deviceUID: String?,
                                   source: MixerTapConfiguration.Source?) -> Capture? {
         var tap = AudioObjectID(0)
-        guard let uuid = createPrivateAudioTap(deviceUID == nil ? .stereoMixdown : .deviceStream,
-                                               processes: objects as [NSNumber], deviceUID: deviceUID,
-                                               name: nil, muteBehavior: .mutedWhenTapped, id: &tap) else { return nil }
+        let description = deviceUID.map { CATapDescription(processes: objects, deviceUID: $0, stream: 0) }
+            ?? CATapDescription(stereoMixdownOfProcesses: objects)
+        description.isPrivate = true
+        description.muteBehavior = .mutedWhenTapped
+        guard AudioHardwareCreateProcessTap(description, &tap) == noErr, tap != kAudioObjectUnknown else { return nil }
+        let uuid = description.uuid
         var asbd = AudioStreamBasicDescription()
         guard AppVolumeMixer.read(tap, kAudioTapPropertyFormat, &asbd),
               let format = MixerTapFormat(asbd),
@@ -4290,10 +4288,15 @@ private final class AirPlayGainEngine: GainEngine {
         self.gainBox = gainBox
         self.compensationBox = AtomicFloatBox(1)
 
-        guard let uuid = createPrivateAudioTap(.stereoMixdown, processes: objects as [NSNumber], deviceUID: nil,
-                                               name: nil, muteBehavior: .mutedWhenTapped, id: &tapID) else {
+        let description = CATapDescription(stereoMixdownOfProcesses: objects)
+        description.isPrivate = true
+        description.muteBehavior = .mutedWhenTapped
+        var createdTap = AudioObjectID(0)
+        guard AudioHardwareCreateProcessTap(description, &createdTap) == noErr, createdTap != kAudioObjectUnknown else {
             return nil
         }
+        tapID = createdTap
+        let uuid = description.uuid
         // Started before the aggregate, so its first read runs while the
         // aggregate is built.
         let compensation = compensationBox

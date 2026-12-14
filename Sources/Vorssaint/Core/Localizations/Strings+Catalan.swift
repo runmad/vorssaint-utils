@@ -670,7 +670,6 @@ extension Strings {
         breakdownMeasuring: "S’està mesurant…",
         mixerSection: "Mesclador de volum",
         mixerEmpty: "Les apps que fan servir àudio apareixen aquí",
-        mixerUnavailable: "Disponible a partir del macOS 14.4",
         mixerPermissionBody: "Per ajustar el volum de cada app, permet “Gravació de la pantalla i de l’àudio del sistema” a l’app Configuració del Sistema. L’àudio no es grava mai.",
         // Non-breaking space before %, so it can’t wrap (Optimot 3580/4). The same goes for the other percentages.
         mixerResetTooltip: "Restableix al 100\u{00A0}%",

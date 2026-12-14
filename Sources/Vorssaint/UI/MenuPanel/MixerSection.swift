@@ -60,13 +60,11 @@ struct MixerSection: View {
         VStack(alignment: .leading, spacing: 8) {
             audioDevicesSection
 
-            if AppVolumeMixer.isSupported, (!visibleApps.isEmpty || mixer.needsPermission) {
+            if !visibleApps.isEmpty || mixer.needsPermission {
                 Divider()
             }
 
-            if !AppVolumeMixer.isSupported {
-                emptyLabel(l10n.s.mixerUnavailable)
-            } else if mixer.needsPermission {
+            if mixer.needsPermission {
                 permissionHint
             } else if visibleApps.isEmpty {
                 emptyLabel(l10n.s.mixerEmpty)
@@ -561,9 +559,7 @@ struct MixerOptionsControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if AppVolumeMixer.isSupported {
-                inactiveAppsVisibilityToggle
-            }
+            inactiveAppsVisibilityToggle
             headphoneDisconnectProtectionToggle
             preciseVolumeRollerToggle
             if includeSharedAudioFeatures, AppFeature.soundOutputSwitcher.isAvailable {
@@ -572,7 +568,7 @@ struct MixerOptionsControls: View {
             if includeSharedAudioFeatures, AppFeature.audioPriority.isAvailable {
                 AudioPriorityDisclosure()
             }
-            if AppVolumeMixer.isSupported, !listChoices.isEmpty {
+            if !listChoices.isEmpty {
                 listVisibilityFooter
             }
         }

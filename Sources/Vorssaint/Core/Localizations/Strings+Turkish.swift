@@ -626,7 +626,6 @@ extension Strings {
 
         mixerSection: "Ses mikseri",
         mixerEmpty: "Ses kullanan uygulamalar burada görünür",
-        mixerUnavailable: "macOS 14.4 ve sonrasında kullanılabilir",
         mixerPermissionBody: "Uygulama başına ses düzeyini ayarlamak için Sistem Ayarları’nda “Ekran ve Sistem Sesi Kaydı”na izin ver. Ses hiçbir zaman kaydedilmez.",
         mixerResetTooltip: "%100’e sıfırla",
         mixerOutputDefault: "Varsayılan",

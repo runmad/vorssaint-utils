@@ -68,10 +68,6 @@ enum NotchAudioLevelSupport {
         mutating func rearm() { givenUp = nil }
     }
 
-    static var isSupported: Bool {
-        true
-    }
-
     static func isEnabled(in defaults: UserDefaults = .standard) -> Bool {
         defaults.bool(forKey: DefaultsKey.notchLiveEqualizer)
     }

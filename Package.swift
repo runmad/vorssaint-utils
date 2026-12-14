@@ -9,10 +9,6 @@ let package = Package(
     platforms: [.macOS("27.3")],
     targets: [
         .systemLibrary(
-            name: "CoreAudioTapCompat",
-            path: "Sources/CoreAudioTapCompat"
-        ),
-        .systemLibrary(
             name: "HIDEventSystem",
             path: "Sources/HIDEventSystem"
         ),
@@ -27,7 +23,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "Vorssaint",
-            dependencies: ["VMStatisticsCompat", "HIDEventSystem", "CoreAudioTapCompat", "RecorderGIFCodec"],
+            dependencies: ["VMStatisticsCompat", "HIDEventSystem", "RecorderGIFCodec"],
             path: "Sources/Vorssaint"
         )
     ]

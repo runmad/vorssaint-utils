@@ -626,7 +626,6 @@ extension Strings {
 
         mixerSection: "音量混音器",
         mixerEmpty: "使用音频的 App 会显示在这里",
-        mixerUnavailable: "需 macOS 14.4 及更高版本",
         mixerPermissionBody: "若要调整各 App 的音量，请在“系统设置”中允许“屏幕与系统音频录制”。绝不会录制音频。",
         mixerResetTooltip: "重置为 100%",
         mixerOutputDefault: "默认",

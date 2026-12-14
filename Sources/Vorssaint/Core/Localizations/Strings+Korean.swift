@@ -627,7 +627,6 @@ extension Strings {
 
         mixerSection: "볼륨 믹서",
         mixerEmpty: "오디오를 사용하는 앱이 여기에 표시됩니다",
-        mixerUnavailable: "macOS 14.4 이상에서 사용할 수 있습니다",
         mixerPermissionBody: "앱별 볼륨을 조절하려면 시스템 설정에서 ‘화면 및 시스템 오디오 녹음’을 허용하세요. 오디오는 기록되지 않습니다.",
         mixerResetTooltip: "100%로 재설정",
         mixerOutputDefault: "기본값",

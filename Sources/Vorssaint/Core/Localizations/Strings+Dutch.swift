@@ -624,7 +624,6 @@ extension Strings {
 
         mixerSection: "Volumemixer",
         mixerEmpty: "Apps die audio gebruiken verschijnen hier",
-        mixerUnavailable: "Beschikbaar op macOS 14.4 en nieuwer",
         mixerPermissionBody: "Sta ‘Scherm- en systeemaudio-opname’ toe in Systeeminstellingen om het volume per app aan te passen. Er wordt geen audio opgenomen.",
         mixerResetTooltip: "Herstel naar 100%",
         mixerOutputDefault: "Standaard",
