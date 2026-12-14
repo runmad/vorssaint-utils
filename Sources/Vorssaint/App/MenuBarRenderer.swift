@@ -761,15 +761,6 @@ enum MenuBarRenderer {
         return result
     }
 
-    /// macOS 26 lays out button titles dominated by tall attachments about
-    /// 0.25pt higher than macOS 27, where every block offset below was
-    /// calibrated; older systems get a downward nudge so the blocks center
-    /// on the menu bar like the system's own icons.
-    private static let legacyBlockAttachmentNudge: CGFloat = {
-        if #unavailable(macOS 27) { return -0.25 }
-        return 0
-    }()
-
     private static func symbolAttachment(named name: String,
                                          stacked: Bool,
                                          enlarged: Bool = false) -> NSAttributedString {
@@ -803,7 +794,7 @@ enum MenuBarRenderer {
         let attachment = NSTextAttachment()
         attachment.image = image
         attachment.bounds = NSRect(x: 0,
-                                   y: (style == .readable ? -5.9 : -5.7) + legacyBlockAttachmentNudge,
+                                   y: (style == .readable ? -5.9 : -5.7),
                                    width: image.size.width,
                                    height: image.size.height)
         return NSAttributedString(attachment: attachment)
@@ -823,7 +814,7 @@ enum MenuBarRenderer {
         // centers the image itself on the status font's box (ascender
         // 11.21, descender -2.45 at 11.6pt).
         attachment.bounds = NSRect(x: 0,
-                                   y: (style == .readable ? -6.6 : -5.6) + legacyBlockAttachmentNudge,
+                                   y: (style == .readable ? -6.6 : -5.6),
                                    width: image.size.width,
                                    height: image.size.height)
         return NSAttributedString(attachment: attachment)
@@ -834,7 +825,7 @@ enum MenuBarRenderer {
         let attachment = NSTextAttachment()
         attachment.image = image
         attachment.bounds = NSRect(x: 0,
-                                   y: (style == .readable ? -6.1 : -5.5) + legacyBlockAttachmentNudge,
+                                   y: (style == .readable ? -6.1 : -5.5),
                                    width: image.size.width,
                                    height: image.size.height)
         return NSAttributedString(attachment: attachment)
@@ -847,7 +838,7 @@ enum MenuBarRenderer {
         let attachment = NSTextAttachment()
         attachment.image = image
         attachment.bounds = NSRect(x: 0,
-                                   y: (style == .readable ? -6.1 : -5.5) + legacyBlockAttachmentNudge,
+                                   y: (style == .readable ? -6.1 : -5.5),
                                    width: image.size.width,
                                    height: image.size.height)
         return NSAttributedString(attachment: attachment)
@@ -866,7 +857,7 @@ enum MenuBarRenderer {
         let attachment = NSTextAttachment()
         attachment.image = image
         attachment.bounds = NSRect(x: 0,
-                                   y: (style == .readable ? -5.7 : -5.5) + legacyBlockAttachmentNudge,
+                                   y: (style == .readable ? -5.7 : -5.5),
                                    width: image.size.width,
                                    height: image.size.height)
         return NSAttributedString(attachment: attachment)

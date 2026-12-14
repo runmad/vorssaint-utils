@@ -7,10 +7,7 @@ import Foundation
 enum LiquidGlassSupport {
     /// Whether the host operating system supports native Liquid Glass.
     static var isSupported: Bool {
-        if #available(macOS 26.0, *) {
-            return true
-        }
-        return false
+        true
     }
 
     /// Select the preference for the surface that owns the mixer.

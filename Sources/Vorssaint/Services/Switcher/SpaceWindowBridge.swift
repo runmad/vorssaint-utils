@@ -329,7 +329,7 @@ enum SpaceWindowBridge {
     /// tag, and before macOS 26, where the tag has not been observed, so
     /// callers keep their earlier behavior.
     static func windowsHiddenWithApp(among windowIDs: [CGWindowID]) -> Set<CGWindowID>? {
-        guard #available(macOS 26.0, *), let tags = windowTags(of: windowIDs) else { return nil }
+        guard let tags = windowTags(of: windowIDs) else { return nil }
         return SpaceHopSupport.windowsHiddenWithApp(windowTags: tags)
     }
 
@@ -338,7 +338,6 @@ enum SpaceWindowBridge {
     /// or withholds tags. False before macOS 26, where the tag has not been
     /// observed. A window absent from a successful query no longer exists.
     static func isMinimized(_ windowID: CGWindowID) -> Bool? {
-        guard #available(macOS 26.0, *) else { return false }
         guard let windows = windowTags(of: [windowID]) else { return nil }
         guard let tags = windows[windowID] else { return false }
         guard tags != 0 else { return nil }
@@ -352,8 +351,7 @@ enum SpaceWindowBridge {
     /// `isMinimized(_:)` keeps its earlier "false when unknown" contract;
     /// this one keeps an unknown answer apart from a restored window.
     static func minimizedState(of windowID: CGWindowID) -> Bool? {
-        guard #available(macOS 26.0, *),
-              let tags = windowTags(of: [windowID])?[windowID],
+        guard let tags = windowTags(of: [windowID])?[windowID],
               tags != 0 else { return nil }
         return SpaceHopSupport.isMinimized(windowTags: tags)
     }
@@ -427,8 +425,7 @@ enum SpaceWindowBridge {
     // the window keyboard focus. Keep the workaround out of explicit
     // selections and older systems.
     private static let needsFocusPress: Bool = {
-        if #available(macOS 27, *) { return true }
-        return false
+        true
     }()
 
     /// Asks the window server to bring the process forward with this exact

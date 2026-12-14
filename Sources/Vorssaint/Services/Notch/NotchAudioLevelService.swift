@@ -286,7 +286,7 @@ private final class NotchAudioLevelReader {
     // MARK: - Pipeline
 
     private func buildTap() -> Bool {
-        guard #available(macOS 14.4, *), tapID == 0 else { return false }
+        guard tapID == 0 else { return false }
         let objects = Self.processObjects(for: pid)
         guard !objects.isEmpty else { return false }
         tapped = objects
@@ -470,7 +470,6 @@ private final class NotchAudioLevelReader {
     private func tappedProcessesChanged() {
         processCheck = nil
         guard !stopped, !tapped.isEmpty else { return }
-        guard #available(macOS 14.4, *) else { return }
         switch NotchAudioLevelSupport.tapChange(tapped: Set(tapped),
                                                 current: Set(Self.processObjects(for: pid))) {
         case .none: return
@@ -573,7 +572,7 @@ private final class NotchAudioLevelReader {
                 if let ioProc { AudioDeviceDestroyIOProcID(aggregateID, ioProc) }
                 AudioHardwareDestroyAggregateDevice(aggregateID)
             }
-            if tapID != 0, #available(macOS 14.4, *) {
+            if tapID != 0 {
                 AudioHardwareDestroyProcessTap(tapID)
             }
         }
@@ -595,7 +594,6 @@ private final class NotchAudioLevelReader {
     /// Every audio process the player is responsible for. Some browsers make
     /// their sound in a helper process, so a tap on the app's own pid alone
     /// would never hear them; the mixer gathers its rows the same way.
-    @available(macOS 14.4, *)
     private static func processObjects(for pid: pid_t) -> [AudioObjectID] {
         var objects: [AudioObjectID] = []
         for object in AppVolumeMixer.audioProcessObjects() {

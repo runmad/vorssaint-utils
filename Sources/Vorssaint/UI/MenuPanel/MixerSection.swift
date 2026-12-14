@@ -438,7 +438,7 @@ struct MixerSection: View {
     @ViewBuilder
     private var mixerRows: some View {
 #if compiler(>=6.2)
-        if #available(macOS 26.0, *), glassEnabled {
+        if glassEnabled {
             GlassEffectContainer(spacing: 8) {
                 rowList
             }
@@ -1395,7 +1395,7 @@ private struct MixerVolumeSlider: View {
     var body: some View {
         Group {
 #if compiler(>=6.2)
-            if #available(macOS 26.0, *), glassEnabled {
+            if glassEnabled {
                 LiquidGlassMixerSlider(value: $value,
                                        tint: activeTint,
                                        isBoosting: isBoosting,
@@ -1428,7 +1428,6 @@ private struct MixerVolumeSlider: View {
 }
 
 #if compiler(>=6.2)
-@available(macOS 26.0, *)
 private struct LiquidGlassMixerSlider: View {
     @Binding var value: Double
     let tint: Color

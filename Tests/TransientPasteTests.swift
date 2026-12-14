@@ -96,7 +96,6 @@ enum TransientPasteTests {
 
     static var access = "allow"
     #if compiler(>=6.1)
-    @available(macOS 15.4, *)
     static var accessBehavior: NSPasteboard.AccessBehavior {
         switch access {
         case "ask": return .ask
@@ -181,7 +180,7 @@ enum TransientPasteTests {
         }
         var accessCases: [String] = []
         #if compiler(>=6.1)
-        if #available(macOS 15.4, *) { accessCases = ["ask", "deny", "default"] }
+        accessCases = ["ask", "deny", "default"]
         #endif
         let lane = GeneralPasteboardAccess.shared
         let successes = ["paste", "empty board", "after paste copy", "background", "default"]

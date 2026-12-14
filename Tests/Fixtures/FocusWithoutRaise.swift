@@ -124,17 +124,13 @@ final class OrderingOnPressWindow: NSWindow {
                 publish()
                 return
             }
-            if #available(macOS 14, *) {
-                NSApp.activate()
-            } else {
-                NSApp.activate(ignoringOtherApps: true)
-            }
+            NSApp.activate()
             windows["B"]?.orderFront(nil)
             windows[role]?.makeKeyAndOrderFront(nil)
         case 2:
             if front() == getpid(), let value = request["to"], let pid = pid_t(exactly: value), pid > 0,
                let recipient = NSRunningApplication(processIdentifier: pid), !recipient.isTerminated {
-                if #available(macOS 14, *) { NSApp.yieldActivation(to: recipient) }
+                NSApp.yieldActivation(to: recipient)
                 _ = recipient.activate(options: [])
             }
         case 3:

@@ -326,9 +326,10 @@ struct NotchSettings: View {
     /// choice as it does with the glass off.
     private var liquidGlassIsOn: Bool {
 #if compiler(>=6.2)
-        if #available(macOS 26, *) { return liquidGlass && !reduceTransparency }
-#endif
+        return liquidGlass && !reduceTransparency
+#else
         return false
+#endif
     }
 
     /// The sections in a list of their own, the chosen one's options beside

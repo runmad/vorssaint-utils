@@ -65,7 +65,7 @@ struct NotchView: View {
 
     private var usesGlassSurface: Bool {
 #if compiler(>=6.2)
-        if #available(macOS 26, *), glass, !reduceTransparency {
+        if glass, !reduceTransparency {
             // Resting wings, compact activities and small status notices keep
             // blending into the physical camera cutout.
             return service.usesGlassSurface

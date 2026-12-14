@@ -1110,7 +1110,7 @@ enum SwitcherModelFeatureTests {
             .components(separatedBy: "\n    }\n").first?
             .components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
         suite.expect(hiddenWithAppBody == [
-            "guard #available(macOS 26.0, *), let tags = windowTags(of: windowIDs) else { return nil }",
+            "guard let tags = windowTags(of: windowIDs) else { return nil }",
             "return SpaceHopSupport.windowsHiddenWithApp(windowTags: tags)"],
                "the bridge reads windows hidden with their app through the tested filter, only from macOS 26")
         // Tags of another app's windows on macOS 27.2: one that opts out of
@@ -3076,8 +3076,7 @@ enum SwitcherModelFeatureTests {
         let fullSizeGateCode = stripCommentLines((panelThemeSource
             .components(separatedBy: "static var popoverHostsFullSizeContent: Bool {").last ?? "")
             .components(separatedBy: "\n    }").first ?? "")
-        suite.expect(fullSizeGateCode.contains("if #available(macOS 26.0, *) { return true }")
-                   && fullSizeGateCode.contains("return false"),
+        suite.expect(fullSizeGateCode.trimmingCharacters(in: .whitespacesAndNewlines) == "true",
                "full-size popover content is limited to macOS 26, where AppKit fills the balloon with it")
         let panelGlassCode = stripCommentLines((panelThemeSource
             .components(separatedBy: "private struct PanelGlassSurface: View {").last ?? "")

@@ -202,8 +202,7 @@ final class AppVolumeMixer: ObservableObject {
     static let shared = AppVolumeMixer()
 
     static var isSupported: Bool {
-        if #available(macOS 14.4, *) { return true }
-        return false
+        true
     }
 
     /// Slider positions run from silence to 200%. The gain is unity at
@@ -1604,8 +1603,8 @@ final class AppVolumeMixer: ObservableObject {
             objects: app.audioObjects,
             outputDeviceUID: targetOutputDeviceUID)
         guard engineRecovery.allowsBuild(app.id, configuration: configuration) else { return }
-        guard #available(macOS 14.4, *), let build = builds.begin(app.id, configuration: configuration,
-                                                                  volume: app.routedVolume) else { return }
+        guard let build = builds.begin(app.id, configuration: configuration,
+                                       volume: app.routedVolume) else { return }
         let token = build.token
 
         if MixerRoutingSupport.isAirPlaySentinel(targetOutputDeviceUID) {
@@ -2951,7 +2950,6 @@ final class AppVolumeMixer: ObservableObject {
     /// only to fill in an identity the running-application lookup could not
     /// provide, never to override it.
     private static func processBundleIdentifier(of object: AudioObjectID) -> String? {
-        guard #available(macOS 14.4, *) else { return nil }
         var bundleRef: CFString = "" as CFString
         guard read(object, kAudioProcessPropertyBundleID, &bundleRef) else { return nil }
         let bundleID = bundleRef as String
@@ -3538,8 +3536,6 @@ final class LevelCompensationWatch {
     /// Cancel pending reads now, without waiting for a HAL call. The teardown
     /// operation owns the watch until it can detach the registrations.
     func stop() {
-        // No tap, and so no watch, exists before macOS 14.4.
-        guard #available(macOS 14.4, *) else { return }
         let shouldStop = pendingLock.withLock {
             guard !stopped else { return false }
             stopped = true
@@ -3710,7 +3706,6 @@ final class LevelCompensationWatch {
 /// suspends rendering immediately; HAL reads happen on a separate queue. A
 /// real change leaves the old callback silent until the mixer replaces it.
 /// Even a callback still arriving after stop has a retained, inert client.
-@available(macOS 14.4, *)
 private final class MixerTapConfiguration {
     struct Source {
         let device: AudioObjectID
@@ -3893,7 +3888,6 @@ private final class MixerTapConfiguration {
 /// The audio path for one routed app: a muted process tap feeding an aggregate
 /// device whose IO proc re-renders the samples scaled by `gain` onto the chosen
 /// output device.
-@available(macOS 14.4, *)
 private final class TapGainEngine: GainEngine {
     let tappedObjects: [AudioObjectID]
     let outputDeviceUID: String
@@ -4250,7 +4244,6 @@ private final class TapGainEngine: GainEngine {
 }
 
 /// An audio path that taps an application and feeds its audio into AirPlayRouteManager for streaming to AirPlay.
-@available(macOS 14.4, *)
 private final class AirPlayGainEngine: GainEngine {
     let tappedObjects: [AudioObjectID]
     let outputDeviceUID: String

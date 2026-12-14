@@ -2924,7 +2924,7 @@ final class NotchService: ObservableObject {
             // A simulated cutout yields to the menu bar when it reappears in full screen.
             if hiddenInFullscreen && !geometry.isNotched && !NotchSupport.coversMenus() {
                 panel?.setPresentationLevel(NotchPanel.fullscreenLevel)
-            } else if #available(macOS 27, *), let camera = geometry.physicalCamera,
+            } else if let camera = geometry.physicalCamera,
                       resting == camera, hoverOpeningEnabled, displayHasMenuBar,
                       let displayID, let host = windowHost {
                 // A full-width menu bar host can take the camera's tracking events.
@@ -3888,7 +3888,7 @@ final class NotchService: ObservableObject {
     /// Modern macOS hosts status items behind one menu-bar window. Sampling
     /// just that AX host also gives every passive copy its display's slots.
     private func syncHostedStatusMonitoring() {
-        guard #available(macOS 27, *), running, !suspended, AXIsProcessTrusted(), compactActivity == nil,
+        guard running, !suspended, AXIsProcessTrusted(), compactActivity == nil,
               (restingMenuSpaceFrame != nil && !hiddenInFullscreen && !hiddenUntilHover && displayHasMenuBar)
                 || showsOnAllDisplays && !NotchSupport.hidesUntilHover() else {
             let hadFrames = !hostedStatusFrames.isEmpty

@@ -113,14 +113,10 @@ private struct NotchLockScreenGlass: ViewModifier {
 
     @ViewBuilder private func glass(_ shape: RoundedRectangle) -> some View {
 #if compiler(>=6.2)
-        if #available(macOS 26, *) {
-            Color.clear
-                .glassEffect(.clear, in: shape)
-                .environment(\.appearsActive, true)
-                .materialActiveAppearance(.active)
-        } else {
-            NotchLockScreenMaterial(cornerRadius: cornerRadius)
-        }
+        Color.clear
+            .glassEffect(.clear, in: shape)
+            .environment(\.appearsActive, true)
+            .materialActiveAppearance(.active)
 #else
         NotchLockScreenMaterial(cornerRadius: cornerRadius)
 #endif

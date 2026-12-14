@@ -597,9 +597,6 @@ final class AutoQuitService: ObservableObject {
     }
 
     private static func minimizedTagForRestore(_ id: CGWindowID) -> Bool? {
-        // Older systems have no tag. There the exact AX match and the
-        // window server showing that same window are both required.
-        guard #available(macOS 26.0, *) else { return false }
         return SpaceWindowBridge.minimizedState(of: id)
     }
 

@@ -176,7 +176,6 @@ enum MixerTapConfigurationTests {
                                    mBitsPerChannel: 32, mReserved: 0)
     }
 
-    @available(macOS 14.4, *)
     private static func tapDescriptions(_ suite: TestSuite) {
         let objects: [NSNumber] = [41, 42]
         let mix = VorssaintPrivateTapDescription(.stereoMixdown, objects, nil, "Levels", .unmuted)
@@ -200,7 +199,6 @@ enum MixerTapConfigurationTests {
     }
 
     static func run(_ suite: TestSuite) {
-        guard #available(macOS 14.4, *) else { return }
         tapDescriptions(suite)
         formats(suite)
         selection(suite)

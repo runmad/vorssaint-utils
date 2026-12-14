@@ -255,10 +255,8 @@ enum SettingsDirectory {
         let notchLowBattery = NotchLowBatteryStrings.localized(language)
         var liquidGlass: [String] = []
 #if compiler(>=6.2)
-        if #available(macOS 26.0, *) {
-            liquidGlass = [FeatureStrings.appearance(language).liquidGlass,
-                           FeatureStrings.generalSettings(language).liquidGlassOtherWindows]
-        }
+        liquidGlass = [FeatureStrings.appearance(language).liquidGlass,
+                       FeatureStrings.generalSettings(language).liquidGlassOtherWindows]
 #endif
         let mascot = FeatureStrings.notchMascot(language)
         let activities = FeatureStrings.notchActivities(language)

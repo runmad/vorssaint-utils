@@ -65,8 +65,7 @@ enum PanelSurface {
     /// lower-left corner: the popover grows by that safe area, the panel sits off
     /// center, and a band of system material shows along the top and right edges.
     static var popoverHostsFullSizeContent: Bool {
-        if #available(macOS 26.0, *) { return true }
-        return false
+        true
     }
 
     static func baseFill(for scheme: ColorScheme) -> Color {
@@ -195,7 +194,7 @@ private struct PanelGlassSurface: View {
     @ViewBuilder
     private var surface: some View {
 #if compiler(>=6.2)
-        if #available(macOS 26.0, *), liquidGlassEnabled, !reduceTransparency {
+        if liquidGlassEnabled, !reduceTransparency {
             Rectangle()
                 .fill(Color.clear)
                 .glassEffect(.regular, in: Rectangle())

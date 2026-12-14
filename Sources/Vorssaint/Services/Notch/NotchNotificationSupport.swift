@@ -127,8 +127,7 @@ enum NotchNotificationSupport {
     /// well, so the same close works there. Versions before 26 close the
     /// original after the grace.
     static var movesNativeWindow: Bool {
-        if #available(macOS 26, *) { return true }
-        return false
+        true
     }
 
     /// Resolve only an unambiguous installed source. Formatting marks used by

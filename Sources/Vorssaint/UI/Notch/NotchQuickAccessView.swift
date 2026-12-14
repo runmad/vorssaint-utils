@@ -76,9 +76,10 @@ struct NotchQuickAccessView: View {
     /// Increase Contrast keeps the buttons solid beside a lip that barely opens.
     private var followsGlass: Bool {
 #if compiler(>=6.2)
-        if #available(macOS 26, *) { return glass && !reduceTransparency && contrast != .increased }
-#endif
+        return glass && !reduceTransparency && contrast != .increased
+#else
         return false
+#endif
     }
 
     var body: some View {

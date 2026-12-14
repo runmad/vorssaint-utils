@@ -125,7 +125,7 @@ struct RadialMenuView: View {
     @ViewBuilder
     private var discMaterial: some View {
 #if compiler(>=6.2)
-        if #available(macOS 26.0, *), liquidGlassEnabled, !reduceTransparency {
+        if liquidGlassEnabled, !reduceTransparency {
             Circle()
                 .fill(Color.clear)
                 .glassEffect(.regular, in: Circle())

@@ -136,11 +136,9 @@ final class TransientPaste {
 
     private static func canReadForHistory(_ board: NSPasteboard) -> Bool {
         #if compiler(>=6.1)
-        if #available(macOS 15.4, *) {
-            switch board.accessBehavior {
-            case .alwaysAllow, .default: break
-            default: return false
-            }
+        switch board.accessBehavior {
+        case .alwaysAllow, .default: break
+        default: return false
         }
         #endif
         return safeToSnapshot(board.types ?? [])

@@ -32,7 +32,6 @@ enum NotchPanelTests {
     /// render as in a window that holds focus. Neither panel is ordered in.
     private static func activeGlass(expect: (Bool, String) -> Void) {
 #if compiler(>=6.2)
-        guard #available(macOS 26, *) else { return }
         _ = NSApplication.shared
         func rendered(in panel: NSPanel) -> [String] {
             let host = NSHostingView(rootView: Color.clear.glassEffect(.clear, in: Rectangle()).frame(width: 200, height: 100))

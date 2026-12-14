@@ -31,8 +31,7 @@ enum NotchMenuBarSpace {
                   height > 0, height <= geometry.menuBarHeight + 2 else { continue }
             statusItems.append(CGRect(x: x, y: primaryTop - y - height, width: width, height: height))
         }
-        let requiresExtras: Bool
-        if #available(macOS 27, *) { requiresExtras = true } else { requiresExtras = false }
+        let requiresExtras = true
         guard let measured = NotchMenuBarLayout.statusFrames(
             screen: geometry.screen, barHeight: geometry.menuBarHeight, windows: statusItems,
             requiresExtras: requiresExtras, extras: { bar in

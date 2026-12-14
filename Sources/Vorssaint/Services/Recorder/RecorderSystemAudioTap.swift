@@ -158,7 +158,6 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
     /// The tap, or nothing when the audio system refuses one. A `pid` narrows
     /// it to that app's sound.
     static func make(hearing pid: pid_t?) async -> RecorderSystemAudioTap? {
-        guard #available(macOS 14.4, *) else { return nil }
         let queue = DispatchQueue(label: "com.vorssaint.recorder.systemaudio",
                                   qos: .userInitiated)
         return await withCheckedContinuation { continuation in
@@ -168,7 +167,6 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
         }
     }
 
-    @available(macOS 14.4, *)
     private init?(queue: DispatchQueue, pid: pid_t?) {
         self.queue = queue
         self.pid = pid
@@ -188,7 +186,6 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
 
     /// One app's processes for a recording of its window, `gathered` when
     /// the caller just listed them, or every process but this one.
-    @available(macOS 14.4, *)
     private func buildTap(around gathered: [AudioObjectID]? = nil) -> Bool {
         let objects: [AudioObjectID]
         if let pid {
@@ -410,7 +407,7 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
     /// launching stirs the same list. A tap waiting for its app is built the
     /// first time one of the app's processes appears.
     private func rebuildTapIfProcessesChanged() {
-        guard !stopped, let pid, #available(macOS 14.4, *) else { return }
+        guard !stopped, let pid else { return }
         let current = Self.processObjects(for: pid, excluding: ownProcess)
         if awaitingApp {
             guard !current.isEmpty, clock != nil else { return }
@@ -545,7 +542,7 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
                 }
                 AudioHardwareDestroyAggregateDevice(aggregateID)
             }
-            if tapID != 0, #available(macOS 14.4, *) {
+            if tapID != 0 {
                 AudioHardwareDestroyProcessTap(tapID)
             }
         }
@@ -672,7 +669,6 @@ final class RecorderSystemAudioTap: @unchecked Sendable {
     /// and stays out. This process is left out even when the app answers for
     /// it, as a terminal does for what it starts, since it plays the mixer's
     /// re-render of every other app.
-    @available(macOS 14.4, *)
     private static func processObjects(for pid: pid_t, excluding own: AudioObjectID) -> [AudioObjectID] {
         var objects: [AudioObjectID] = []
         for object in AppVolumeMixer.audioProcessObjects() where object != own {

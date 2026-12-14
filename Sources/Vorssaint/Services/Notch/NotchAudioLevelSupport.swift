@@ -69,8 +69,7 @@ enum NotchAudioLevelSupport {
     }
 
     static var isSupported: Bool {
-        if #available(macOS 14.4, *) { return true }
-        return false
+        true
     }
 
     static func isEnabled(in defaults: UserDefaults = .standard) -> Bool {

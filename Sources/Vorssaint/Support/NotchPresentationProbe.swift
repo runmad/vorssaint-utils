@@ -27,7 +27,6 @@ enum NotchPresentationProbe {
 
     /// Reduce Transparency and Increase Contrast keep the buttons solid.
     private static var quickAccessGlass: Bool {
-        guard #available(macOS 26, *) else { return false }
         let workspace = NSWorkspace.shared
         return CommandLine.arguments.contains("--glass") && !workspace.accessibilityDisplayShouldReduceTransparency
             && !workspace.accessibilityDisplayShouldIncreaseContrast

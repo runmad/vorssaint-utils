@@ -236,23 +236,11 @@ struct SettingsView: View {
     @ViewBuilder
     private func sidebar(searchResults: SearchResultsSnapshot) -> some View {
 #if compiler(>=6.2)
-        if #available(macOS 27, *) {
-            sidebarList(searchResults: searchResults)
-                .searchable(text: $searchQuery,
-                            placement: .sidebar,
-                            prompt: l10n.s.settingsSearchPlaceholder)
-                .scrollEdgeEffectStyle(.hard, for: .top)
-        } else if #available(macOS 26, *) {
-            VStack(spacing: 0) {
-                SidebarSearchField(query: $searchQuery, isFocused: $sidebarSearchFocused)
-                sidebarList(searchResults: searchResults)
-            }
-        } else {
-            sidebarList(searchResults: searchResults)
-                .searchable(text: $searchQuery,
-                            placement: .sidebar,
-                            prompt: l10n.s.settingsSearchPlaceholder)
-        }
+        sidebarList(searchResults: searchResults)
+            .searchable(text: $searchQuery,
+                        placement: .sidebar,
+                        prompt: l10n.s.settingsSearchPlaceholder)
+            .scrollEdgeEffectStyle(.hard, for: .top)
 #else
         sidebarList(searchResults: searchResults)
             .searchable(text: $searchQuery,

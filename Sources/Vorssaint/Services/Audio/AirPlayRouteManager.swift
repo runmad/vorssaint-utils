@@ -79,8 +79,7 @@ final class AirPlayRouteManager: NSObject, ObservableObject {
         // The private routing objects exist on older systems too, but only on
         // macOS 27 was the shared context seen to stay apart from the Mac's
         // own route and the renderer seen to reach the speaker.
-        let systemSupported: Bool
-        if #available(macOS 27, *) { systemSupported = true } else { systemSupported = false }
+        let systemSupported = true
         if systemSupported {
             dlopen("/System/Library/Frameworks/AVKit.framework/AVKit", RTLD_NOW)
             dlopen("/System/Library/Frameworks/AVFoundation.framework/AVFoundation", RTLD_NOW)

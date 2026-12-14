@@ -22,7 +22,7 @@ jobs:
       github.ref_type == 'tag' &&
       github.actor == 'vorssaint' &&
       github.triggering_actor == 'vorssaint'
-    runs-on: macos-26
+    runs-on: macos-27
     timeout-minutes: 30
     permissions:
       contents: read
@@ -79,7 +79,7 @@ jobs:
       github.ref_type == 'tag' &&
       github.actor == 'vorssaint' &&
       github.triggering_actor == 'vorssaint'
-    runs-on: macos-26
+    runs-on: macos-27
     timeout-minutes: 30
     environment: release-signing
     outputs:
@@ -207,7 +207,7 @@ jobs:
           {
             printf '%s\n' "$NOTES"
             echo ""
-            echo "Signed with an Apple Developer ID and notarized by Apple, so it downloads and opens normally. Requires macOS 14 or later. Open the .dmg below and drag Vorssaint to Applications."
+            echo "Signed with an Apple Developer ID and notarized by Apple, so it downloads and opens normally. Requires macOS 27.3 or later. Open the .dmg below and drag Vorssaint to Applications."
           } > "$NOTES_FILE"
           {
             echo "file=$NOTES_FILE"
@@ -257,7 +257,7 @@ jobs:
       github.ref_type == 'tag' &&
       github.actor == 'vorssaint' &&
       github.triggering_actor == 'vorssaint'
-    runs-on: macos-26
+    runs-on: macos-27
     timeout-minutes: 10
     permissions:
       contents: write # Publishes the release; this job never receives Apple credentials.

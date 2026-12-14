@@ -393,9 +393,7 @@ enum NotchPresentationRefreshContract {
                                  physicalCameraX: 645.5, menuBarHeight: 33, compactSideRoom: 64)
         service.geometry = bare
         service.refreshPresentation(animated: false)
-        let cameraLevel: Int
-        if #available(macOS 27, *) { cameraLevel = NotchPanel.normalLevel }
-        else { cameraLevel = NotchPanel.restingLevel }
+        let cameraLevel = NotchPanel.normalLevel
         suite.expect(host.panel.frame == bare.physicalCamera && host.panel.level == cameraLevel && !host.panel.ignoresMouseEvents,
                      "a camera-sized island receives hover above a hosted bar, keeping the old order on earlier systems")
         service.hoverOpeningEnabled = false

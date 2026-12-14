@@ -14,21 +14,17 @@ struct NotchScrollEdgeFade: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
-        if #available(macOS 15, *) {
-            content
-                .onScrollGeometryChange(for: Edges.self) { geometry in
-                    let offset = axis == .vertical ? geometry.contentOffset.y : geometry.contentOffset.x
-                    let visible = axis == .vertical ? geometry.containerSize.height : geometry.containerSize.width
-                    let total = axis == .vertical ? geometry.contentSize.height : geometry.contentSize.width
-                    return Edges(start: offset > 1, end: offset + visible < total - 1)
-                } action: { _, edges in
-                    beyondStart = edges.start
-                    beyondEnd = edges.end
-                }
-                .mask { fadeMask }
-        } else {
-            content
-        }
+        content
+            .onScrollGeometryChange(for: Edges.self) { geometry in
+                let offset = axis == .vertical ? geometry.contentOffset.y : geometry.contentOffset.x
+                let visible = axis == .vertical ? geometry.containerSize.height : geometry.containerSize.width
+                let total = axis == .vertical ? geometry.contentSize.height : geometry.contentSize.width
+                return Edges(start: offset > 1, end: offset + visible < total - 1)
+            } action: { _, edges in
+                beyondStart = edges.start
+                beyondEnd = edges.end
+            }
+            .mask { fadeMask }
     }
 
     private struct Edges: Equatable { var start: Bool; var end: Bool }

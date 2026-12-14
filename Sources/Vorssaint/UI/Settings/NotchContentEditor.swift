@@ -92,9 +92,10 @@ struct NotchIslandPreview: View {
 
     private var glassSurface: Bool {
 #if compiler(>=6.2)
-        if #available(macOS 26, *) { return glass && !reduceTransparency }
-#endif
+        return glass && !reduceTransparency
+#else
         return false
+#endif
     }
 
     /// The island as it opens on this section: the page, and its top row

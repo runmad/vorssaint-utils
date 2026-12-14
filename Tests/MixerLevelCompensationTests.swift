@@ -105,7 +105,6 @@ enum MixerLevelCompensationContract {
     }
 
     static func run(_ suite: TestSuite) {
-        guard #available(macOS 14.4, *) else { return }
         outputChangeContract(suite)
         runningListenerStopContract(suite)
         removalContract(suite, initial: noErr, final: noErr, name: "successful removal")

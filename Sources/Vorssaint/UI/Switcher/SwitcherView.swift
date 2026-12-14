@@ -679,7 +679,7 @@ struct SwitcherView: View {
     /// be dropped during fast navigation, so those versions scroll at once.
     private func revealSelectedIcon(in proxy: ScrollViewProxy, animated: Bool) {
         guard let id = selectedIconScrollID else { return }
-        guard animated, !instantSelection, #available(macOS 26, *) else {
+        guard animated, !instantSelection else {
             proxy.scrollTo(id, anchor: nil)
             return
         }
@@ -726,7 +726,7 @@ struct SwitcherView: View {
         let index = switcher.selectedIndex
         guard switcher.windows.indices.contains(index) else { return }
         let id = switcher.windows[index].id
-        guard animated, !instantSelection, #available(macOS 26, *) else {
+        guard animated, !instantSelection else {
             proxy.scrollTo(id, anchor: .center)
             return
         }

@@ -633,8 +633,7 @@ enum WindowEdgeSnapSupport {
     static var isSystemTilingEnabled: Bool { systemTilingEnabledForDrag() }
 
     static func systemTilingEnabledForDrag(optionHeld: Bool = false) -> Bool {
-        guard #available(macOS 15.0, *),
-              let defaults = UserDefaults(suiteName: "com.apple.WindowManager") else { return false }
+        guard let defaults = UserDefaults(suiteName: "com.apple.WindowManager") else { return false }
         return systemTilingEnabled(
             valueFor: { key in
                 guard defaults.object(forKey: key) != nil else { return nil }
@@ -705,7 +704,6 @@ enum WindowEdgeSnapSupport {
     }
 
     static var isSystemTopWindowOverviewDragEnabled: Bool {
-        guard #available(macOS 15.0, *) else { return true }
         guard let defaults = UserDefaults(suiteName: "com.apple.dock") else { return true }
         let key = "enterMissionControlByTopWindowDrag"
         let value = defaults.object(forKey: key).map { _ in defaults.bool(forKey: key) }

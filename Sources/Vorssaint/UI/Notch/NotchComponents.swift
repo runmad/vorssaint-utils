@@ -603,9 +603,10 @@ struct NotchSurfaceBackground: View {
 
     private var offersGlass: Bool {
 #if compiler(>=6.2)
-        if #available(macOS 26, *) { return glass && !reduceTransparency }
-#endif
+        return glass && !reduceTransparency
+#else
         return false
+#endif
     }
 
     @AppStorage(DefaultsKey.notchRestingGlass) private var restingGlass = false
@@ -638,7 +639,7 @@ struct NotchSurfaceBackground: View {
                     .mask(NotchBackdropShape(contour: presentation.contour))
             }
 #if compiler(>=6.2)
-            if #available(macOS 26, *), showsGlass, presentation.restingBlack < 1 {
+            if showsGlass, presentation.restingBlack < 1 {
                 let shape = NotchBackdropShape(contour: presentation.contour)
                 Color.clear
                     .glassEffect(.clear, in: shape)
@@ -804,7 +805,7 @@ struct NotchControlSurface: ViewModifier {
                     }
             } else {
 #if compiler(>=6.2)
-                if #available(macOS 26, *), glass, !reduceTransparency {
+                if glass, !reduceTransparency {
                     content.background(.white.opacity(selected ? 0.12 : 0.065), in: shape)
                         .glassEffect(.regular.interactive(interactive), in: shape)
                 } else {
